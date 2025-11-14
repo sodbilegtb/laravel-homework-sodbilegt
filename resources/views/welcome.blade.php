@@ -32,7 +32,7 @@
                     </a>
                 </div>
                 <div class="text-2xl font-bold">
-                    Todolu
+                    Todo
                 </div>
                 <div class="w-10">
 
