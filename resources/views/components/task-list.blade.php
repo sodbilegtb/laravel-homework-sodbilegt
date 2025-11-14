@@ -1,6 +1,24 @@
 <div class="mt-6">
     <h2 class="text-lg font-semibold mb-3 text-gray-800">Tasks</h2>
+    @php
+        function priority_label($priority) {
+            return match ((int) $priority) {
+                3 => 'High',
+                2 => 'Medium',
+                1 => 'Low',
+                default => 'Medium',
+            };
+        }
 
+        function priority_classes($priority) {
+            return match ((int) $priority) {
+                3 => 'bg-red-50 text-red-700',
+                2 => 'bg-amber-50 text-amber-700',
+                1 => 'bg-emerald-50 text-emerald-700',
+                default => 'bg-gray-50 text-gray-600',
+            };
+        }
+    @endphp
     @if ($tasks->isEmpty())
         {{-- Empty State --}}
         <ul class="space-y-3">
@@ -16,10 +34,16 @@
             <ul class="space-y-3 mb-6">
                 @foreach ($tasks->where('completed', false) as $task)
                     <li class="flex items-center justify-between bg-white px-4 py-3 rounded-lg border border-gray-200 shadow-sm">
-                        <span class="text-gray-800">
-                            {{ $task->text }}
-                        </span>
-
+                        <div>
+                            <span class="text-gray-800">
+                                {{ $task->text }}
+                            </span>
+                            <div class="mt-1">
+                                <span class="inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium {{ priority_classes($task->priority ?? 2) }}">
+                                    {{ priority_label($task->priority ?? 2) }}
+                                </span>
+                            </div>
+                        </div>
                         <div class="flex items-center gap-2">
                             {{-- Complete Button --}}
                             <form method="POST" action="/tasks/{{ $task->id }}/complete">
@@ -55,10 +79,16 @@
             <ul class="space-y-3">
                 @foreach ($tasks->where('completed', true) as $task)
                     <li class="flex items-center justify-between bg-white px-4 py-3 rounded-lg border border-gray-200 shadow-sm opacity-75">
-                        <span class="text-gray-400 line-through">
-                            {{ $task->text }}
-                        </span>
-
+                        <div>
+                            <span class="text-gray-400 line-through">
+                                {{ $task->text }}
+                            </span>
+                            <div class="mt-1">
+                                <span class="inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium {{ priority_classes($task->priority ?? 2) }}">
+                                    {{ priority_label($task->priority ?? 2) }}
+                                </span>
+                            </div>
+                        </div>
                         <div class="flex items-center gap-2">
                             {{-- Completed Status (Disabled) --}}
                             <button

@@ -9,14 +9,12 @@ use Illuminate\View\Component;
 
 class TaskList extends Component
 {
-    public $tasks = [];
 
     /**
      * Create a new component instance.
      */
     public function __construct()
     {
-        $this->tasks = Task::all();
     }
 
     /**
@@ -24,6 +22,10 @@ class TaskList extends Component
      */
     public function render(): View|Closure|string
     {
-        return view('components.task-list');
+        $tasks = Task::orderByDesc('priority')->get();
+
+        return view('components.task-list', [
+            'tasks' => $tasks,
+        ]);
     }
 }

@@ -11,10 +11,12 @@ class TaskController extends Controller
     {
         $request->validate([
             'text' => 'required|string|max:255',
+            'priority' => 'required|integer|in:1,2,3',
         ]);
 
         $task = Task::create([
             'text' => $request->text,
+            'priority' => $request->priority,
         ]);
 
         return redirect()->back();
