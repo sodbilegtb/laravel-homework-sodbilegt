@@ -4,7 +4,7 @@
     <ul class="space-y-3">
         @forelse ($tasks as $task)
             <li class="flex items-center justify-between bg-white px-4 py-3 rounded-lg border border-gray-200 shadow-sm">
-                <span class="text-gray-800">
+                <span class="{{ $task->completed ? 'text-gray-400 line-through' : 'text-gray-800' }}">
                     {{ $task->text }}
                 </span>
 

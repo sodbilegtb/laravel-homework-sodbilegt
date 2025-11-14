@@ -23,7 +23,8 @@ class TaskController extends Controller
     public function complete(Task $task)
     {
         // TODO complete task
-
+            $task->completed = true;
+            $task->save();
         return redirect()->back();
     }
 
