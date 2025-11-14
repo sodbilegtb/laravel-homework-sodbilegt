@@ -2,7 +2,7 @@
     <h2 class="text-lg font-semibold mb-3 text-gray-800">Tasks</h2>
 
     <ul class="space-y-3">
-        @foreach ($tasks as $task)
+        @forelse ($tasks as $task)
             <li class="flex items-center justify-between bg-white px-4 py-3 rounded-lg border border-gray-200 shadow-sm">
                 <span class="text-gray-800">
                     {{ $task->text }}
@@ -33,6 +33,11 @@
                     </form>
                 </div>
             </li>
-        @endforeach
+        @empty
+            <li class="text-center py-10 text-gray-500">
+                <p class="text-sm">Your task list is empty!</p>
+                <p class="text-xs text-gray-400 mt-1">Add your first task above.</p>
+            </li>
+        @endforelse
     </ul>
 </div>
